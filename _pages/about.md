@@ -20,5 +20,5 @@ profile:
   My research focuses on monetary economics, central bank policies, Bayesian econometrics, and multivariate time series. At the OeNB, I also contribute to the division&rsquo;s standing analytical toolkit&mdash;including a macro-at-risk model based on Bayesian time-varying parameter quantile regression&mdash;and prepare monetary policy briefings for senior management.
 </p>
 <p class="note">
-  My work has been published or accepted in journals including the <i>Journal of Business &amp; Economic Statistics</i>, <i>Journal of Economic Behavior &amp; Organization</i>, <i>Macroeconomic Dynamics</i>, and <i>International Journal of Central Banking</i>.
+  My work has been published in journals including the <i>Journal of Business &amp; Economic Statistics</i>, <i>Journal of Economic Behavior &amp; Organization</i>, <i>Macroeconomic Dynamics</i>, and <i>International Journal of Central Banking</i>.
 </p>

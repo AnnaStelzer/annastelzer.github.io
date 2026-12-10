@@ -1,14 +1,13 @@
 # Social media and academic profile links.
-# Uncomment and fill in the identifiers you want displayed on the site.
 # Only populated entries are rendered in the hero profile strip, header, and footer.
 
-# email: your.email@example.com
-# scholar_userid: YOUR_SCHOLAR_ID
-# semanticscholar_id: Your-Name/12345678
-# orcid_id: 0000-0000-0000-0000
+email: anna.stelzer@oenb.at
+scholar_userid: bPKFQ3oAAAAJ
+orcid_id: 0000-0002-5553-9797
 github_username: AnnaStelzer
-# linkedin_username: your-linkedin-handle
-# arxiv_id: your_arxiv_id
+# linkedin_username:
+# semanticscholar_id:
+# arxiv_id:
 # repec:
 #   logo: ai ai-ideas
 #   url: https://ideas.repec.org/e/yourid.html

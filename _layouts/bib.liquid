@@ -9,11 +9,11 @@
 {% endcomment %}
 {%- capture venue -%}
 {%- if entry.type == 'article' -%}
-{{ entry.journal }}{% if entry.volume %} {{ entry.volume }}{% if entry.number %}({{ entry.number }}){% endif %}{% endif %}{% if entry.pages %}, {{ entry.pages | replace: '--', '–' }}{% endif %}{% if entry.year %} &middot; {{ entry.year }}{% endif %}
+{{ entry.journal }}{% if entry.volume %} {{ entry.volume }}{% if entry.number %}({{ entry.number }}){% endif %}{% endif %}{% if entry.pages %}, {{ entry.pages | replace: '--', '–' }}{% endif %}{% if entry.status %} &middot; {{ entry.status }}{% elsif entry.year %} &middot; {{ entry.year }}{% endif %}
 {%- elsif entry.type == 'incollection' -%}
 {{ entry.booktitle }}{% if entry.chapter %}, ch. {{ entry.chapter }}{% endif %}, {{ entry.year }}
 {%- else -%}
-{{ entry.note }}{% if entry.year %} &middot; {{ entry.year }}{% endif %}
+{{ entry.note }}{% if entry.year and entry.hide_year != 'true' %} &middot; {{ entry.year }}{% endif %}
 {%- endif -%}
 {%- endcapture -%}
 <div
@@ -67,6 +67,8 @@
       {%- endif -%}
       {%- if entry.arxiv -%}
         <a class="pill" href="https://arxiv.org/abs/{{ entry.arxiv }}">wp</a>
+      {%- elsif entry.wp -%}
+        <a class="pill" href="{{ entry.wp }}">wp</a>
       {%- endif -%}
     {%- endif -%}
     {%- if entry.pdf -%}

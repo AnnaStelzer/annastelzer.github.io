@@ -8,10 +8,10 @@ middle_name:
 last_name: Stelzer
 contact_note:
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Personal academic website of Anna Stelzer.
+  Economist at Oesterreichische Nationalbank (OeNB), specializing in monetary economics, central bank policies, Bayesian econometrics, and multivariate time series.
 footer_text: >
   <a href="https://github.com/AnnaStelzer/annastelzer.github.io" target="_blank">Page source</a>.
-keywords: econometrics, macroeconomics, research, Anna Stelzer
+keywords: monetary economics, central bank policies, Bayesian econometrics, multivariate time series, OeNB, Anna Stelzer
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: favicon.svg # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
@@ -328,6 +328,7 @@ filtered_bibtex_keywords:
     eprint,
     google_scholar_id,
     hal,
+    hide_year,
     html,
     inspirehep_id,
     pdf,
@@ -336,9 +337,11 @@ filtered_bibtex_keywords:
     preview,
     selected,
     slides,
+    status,
     supp,
     video,
     website,
+    wp,
   ]
 
 # Maximum number of authors to be shown for each publication (more authors are visible on click)

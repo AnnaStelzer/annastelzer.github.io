@@ -11,12 +11,33 @@ ninja.data = [{
     },
   },{id: "nav-home",
           title: "Home",
-          description: "Personal academic website of Anna Stelzer.",
+          description: "Economist at Oesterreichische Nationalbank (OeNB), specializing in monetary economics, central bank policies, Bayesian econometrics, and multivariate time series.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/";
           },
         },{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%61%6E%6E%61.%73%74%65%6C%7A%65%72@%6F%65%6E%62.%61%74", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=bPKFQ3oAAAAJ", "_blank");
+        },
+      },{
+        id: 'social-orcid',
+        title: 'ORCID',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://orcid.org/0000-0002-5553-9797", "_blank");
+        },
+      },{
         id: 'social-github',
         title: 'GitHub',
         section: 'Socials',

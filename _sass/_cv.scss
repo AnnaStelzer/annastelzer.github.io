@@ -1,0 +1,430 @@
+/*****************************
+ * CV shared styles
+ *****************************/
+
+// About/Home page: style bullet lists to match publication entry design language.
+// Targets <ul><li> inside .post article (the about layout content area).
+// Each <li> starts with _Role_ (rendered as <em>) followed by institution/date text.
+
+.post article {
+  ul {
+    list-style: none;
+    padding-left: 0;
+    margin-left: 0;
+
+    li {
+      position: relative;
+      padding: 0.375rem 0 0.375rem 1rem;
+      margin-bottom: 0;
+
+      // Left border accent — inset by the item padding so the gap between bars
+      // matches the 0.375rem top/bottom padding (0.75rem total between entries)
+      &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.375rem;
+        bottom: 0.375rem;
+        width: 4px;
+        background-color: var(--global-text-color);
+      }
+
+      // Entry body: regular serif, matches author line on Research page
+      font-family: "EB Garamond", Georgia, "Times New Roman", Times, serif;
+      font-size: 0.85rem;
+      color: var(--global-text-color);
+      opacity: 0.85;
+
+      // Role/title in italic serif — matches .title on Research page
+      > em:first-child {
+        display: block;
+        font-style: italic;
+        font-weight: normal;
+        font-size: 1.1rem;
+        font-family: "EB Garamond", Georgia, "Times New Roman", Times, serif;
+        line-height: 1.2;
+        color: var(--global-text-color);
+        opacity: 1;
+        margin-bottom: 0.1em;
+      }
+
+      // Date/year on its own line in monospace — matches .pub-year on Research page
+      span.cv-date {
+        display: block;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--global-text-color);
+        opacity: 0.6;
+        margin-top: 0.1em;
+        pointer-events: none; // prevent browsers from linkifying date ranges
+      }
+
+      // Links: dashed underline, inherit serif size
+      a {
+        font-family: inherit;
+        font-size: inherit;
+        color: var(--global-text-color);
+        text-decoration: underline;
+        text-decoration-style: dashed;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+        opacity: 1;
+
+        &:hover {
+          text-decoration: none;
+          opacity: 0.4;
+        }
+      }
+    }
+  }
+}
+
+// Remove horizontal card padding so content aligns with page headings
+.cv .card,
+.publications .card {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+// Remove excess vertical padding and borders from list items in CV
+.cv .list-group-item {
+  padding-top: 0.5rem;
+  padding-bottom: 0.25rem;
+  border: none;
+}
+
+// Remove Bootstrap's default table bottom margin inside CV entries
+.cv table.table-cv {
+  margin-bottom: 0;
+}
+
+// Date badges: mono, not bold, right-aligned (ledger style), no fill, no shadow
+.cv span.badge {
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: normal;
+  font-size: 0.65rem;
+  text-align: right;
+  box-shadow: none !important;
+}
+
+// Sidebar TOC: flush with container left edge
+#toc-sidebar,
+#toc-sidebar ul,
+#toc-sidebar li {
+  padding-left: 0;
+  list-style: none;
+}
+
+// TOC links: sans-serif font, text color, no underline
+#toc-sidebar .nav > li > a,
+#toc-sidebar .nav > li > a:focus {
+  padding-left: 0 !important;
+  padding-right: 0.5rem !important;
+  border-left: none !important;
+  border-right: none !important;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 0.82rem !important;
+  font-weight: normal !important;
+  color: var(--global-text-color) !important;
+  opacity: 0.5;
+  text-decoration: none !important;
+  position: relative !important;
+  transition: opacity 0.15s ease !important;
+
+  &:hover {
+    opacity: 0.4 !important;
+    color: var(--global-text-color) !important;
+    text-decoration: none !important;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0.25em;
+    height: 1.1em;
+    background-color: transparent;
+  }
+}
+
+#toc-sidebar .nav-link.active,
+#toc-sidebar .nav-link.active:focus,
+#toc-sidebar .nav-link.active:hover {
+  padding-left: 0 !important;
+  padding-right: 0.5rem !important;
+  border-left: none !important;
+  border-right: none !important;
+  text-decoration: none !important;
+  color: var(--global-text-color) !important;
+  opacity: 1 !important;
+  font-weight: normal !important;
+
+  &::after {
+    background-color: var(--global-text-color);
+  }
+}
+
+// Second-line entries (institution, company): not bold
+.cv h6:not(.title) {
+  font-weight: normal;
+}
+
+// Collapsible abstract on project pages
+.paper-entry {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+
+  details {
+    align-self: flex-end;
+    margin-top: 0.25rem;
+
+    summary {
+      display: inline-block;
+      font-family: "EB Garamond", Georgia, "Times New Roman", Times, serif;
+      font-size: 0.7rem;
+      font-weight: normal;
+      text-transform: uppercase;
+      color: var(--global-theme-color);
+      background-color: transparent;
+      border: 1px solid var(--global-chip-border-color);
+      border-radius: 0.125rem;
+      padding: 0.2rem 0.6rem;
+      cursor: pointer;
+      list-style: none;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+    }
+
+    p,
+    & > *:not(summary) {
+      font-size: 0.875rem;
+      margin-top: 0.5rem;
+      margin-bottom: 0;
+    }
+  }
+}
+
+div.container-link-button {
+  margin-right: 0.5rem;
+}
+
+table.table-cv {
+  background-color: transparent !important;
+
+  td,
+  th {
+    padding: 1px;
+    text-align: left;
+  }
+}
+
+a.btncv {
+  color: var(--global-text-color) !important;
+  border: 1px solid var(--global-text-color) !important;
+  border-radius: 0.125rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  text-decoration: none;
+  font-weight: 400;
+  font-size: 0.7rem;
+  text-align: center;
+  vertical-align: middle;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+a.btncv:hover {
+  color: var(--global-theme-color) !important;
+  border-color: var(--global-theme-color) !important;
+  text-decoration: none !important;
+}
+
+/*****************************
+ * CV TIME_TABLE styles
+ *****************************/
+
+p.location {
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+i.iconlocation {
+  color: var(--global-theme-color);
+  font-size: 0.8rem;
+}
+
+i.iconinstitution {
+  color: var(--global-theme-color);
+  font-size: 0.95rem;
+  margin-right: 0.3rem;
+}
+
+i.icondepartment {
+  color: var(--global-theme-color);
+  font-size: 0.8rem;
+  margin-right: 0.3rem;
+}
+
+table.institution {
+  margin-bottom: 1rem;
+}
+
+td.department {
+  font-size: 0.8rem;
+}
+
+div.container-links {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+/*****************************
+ * CV MAP styles
+ *****************************/
+
+div.container-pdf {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+/*****************************
+ * CV LIST_GROUPS styles
+ *****************************/
+
+div.list-groups {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  flex-direction: row;
+  align-content: center;
+}
+
+div.list-group {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+}
+
+td.list-group-category {
+  color: var(--global-theme-color);
+  margin-bottom: 0.5rem;
+}
+
+td.list-group-category-icon {
+  font-size: 0.8rem;
+  color: var(--global-theme-color);
+  width: 1.4rem;
+  padding-right: 0.4rem;
+}
+
+td.list-group-name {
+  font-size: 0.8rem;
+}
+
+td.list-group-level {
+  font-size: 0.8rem;
+  padding-left: 0.5rem;
+}
+
+td.list-group-school {
+  font-size: 0.7rem;
+  padding-left: 0.5rem;
+  text-align: center;
+}
+
+p.list-group-time {
+  font-size: 0.7rem;
+  padding-left: 0.5rem;
+}
+
+td.list-group-link {
+  padding-left: 0.5rem;
+}
+
+/*****************************
+ * CV TOC styles
+ *****************************/
+
+a.anchor {
+  display: block;
+  position: relative;
+  top: -50px;
+  visibility: hidden;
+}
+
+ul.timeline {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+ul.timeline li {
+  position: relative;
+  min-height: 2.2rem;
+  color: var(--global-text-color);
+  list-style-position: inside;
+}
+
+span.badge-toc {
+  color: var(--global-hover-text-color);
+  background-color: var(--global-accent-line-color);
+  border-radius: 0.125rem;
+  padding: 0.125rem 0.5rem 0.125rem 0.5rem;
+  // 600 instead of 700: 700 is no longer loaded from Google Fonts
+  font-weight: 600 !important;
+  display: inline-block;
+  inline-size: fit-content;
+}
+
+ul.timeline li::before {
+  content: "";
+  min-height: 2.5rem;
+  width: 0.25em;
+  background: var(--global-text-color);
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  left: 2px;
+  top: -0.5rem;
+}
+
+/*ul.timeline::before {
+     content: "●";
+     font-size: 1em;
+     display: inline-block;
+     margin: 0;
+     padding: 0;
+     position: relative;
+     left: -2px;
+     top: 0.4rem;
+     color: var(--global-text-color);
+}
+ ul.timeline::after {
+     content: "●";
+     font-size: 1em;
+     display: inline-block;
+     margin: 0;
+     padding: 0;
+     position: relative;
+     left: -2px;
+     top: -1rem;
+     color: var(--global-text-color);
+}
+*/

@@ -1,0 +1,97 @@
+---
+---
+{% comment %}
+  Per-entry template for jekyll-scholar's {% bibliography %} (set via
+  scholar.bibliography_template: bib). Emits the .pub markup.
+  Pills link to real bib fields (arxiv / html / pdf / code); the "bib" pill
+  toggles the BibTeX block (toggle JS lives in _includes/head.liquid). All
+  authors are listed by surname only, with no truncation.
+{% endcomment %}
+{%- capture venue -%}
+{%- if entry.type == 'article' -%}
+{{ entry.journal }}{% if entry.volume %} {{ entry.volume }}{% if entry.number %}({{ entry.number }}){% endif %}{% endif %}{% if entry.pages %}, {{ entry.pages | replace: '--', '–' }}{% endif %}{% if entry.year %} &middot; {{ entry.year }}{% endif %}
+{%- elsif entry.type == 'incollection' -%}
+{{ entry.booktitle }}{% if entry.chapter %}, ch. {{ entry.chapter }}{% endif %}, {{ entry.year }}
+{%- else -%}
+{{ entry.note }}{% if entry.year %} &middot; {{ entry.year }}{% endif %}
+{%- endif -%}
+{%- endcapture -%}
+<div
+  class="pub"
+  id="{{ entry.key }}"
+  {% if entry.abbr %}
+    data-abbr="{{ entry.abbr | escape }}"
+  {% endif %}
+>
+  <span class="title">{{ entry.title }}</span>
+  <div class="authors">
+    {%- for author in entry.author_array -%}
+      {% unless forloop.first %}, {% endunless -%}
+      {{- author.last }}
+    {%- endfor -%}
+  </div>
+  <div class="meta">
+    <span class="kind">
+      {{- venue | strip -}}
+      {%- if entry.google_scholar_id and site.data.socials.scholar_userid -%}
+        {%- assign gs_key = site.data.socials.scholar_userid | append: ':' | append: entry.google_scholar_id -%}
+        {%- assign gs_cites = site.data.citations.papers[gs_key].citations | default: 0 -%}
+        {%- if gs_cites > 0 -%}
+          &nbsp;&middot;&nbsp;<a
+            href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user={{ site.data.socials.scholar_userid }}&citation_for_view={{ gs_key }}"
+            title="Google Scholar citations as of {{ site.data.citations.metadata.last_updated | date: '%-d %B %Y' }}"
+          >
+            {{- gs_cites }}
+            {% if gs_cites == 1 %}cite{% else %}cites{% endif -%}
+          </a>
+        {%- endif -%}
+      {%- endif -%}
+    </span>
+    {%- if entry.type == 'unpublished' -%}
+      {%- if entry.arxiv -%}
+        <a class="pill" href="https://arxiv.org/abs/{{ entry.arxiv }}">wp</a>
+      {%- elsif entry.html -%}
+        <a class="pill" href="{{ entry.html }}">wp</a>
+      {%- endif -%}
+    {%- elsif entry.type == 'incollection' -%}
+      {%- if entry.html -%}
+        <a class="pill" href="{{ entry.html }}">chapter</a>
+      {%- endif -%}
+    {%- elsif entry.type == 'misc' -%}
+      {%- if entry.html -%}
+        <a class="pill" href="{{ entry.html }}">link</a>
+      {%- endif -%}
+    {%- else -%}
+      {%- if entry.html -%}
+        <a class="pill" href="{{ entry.html }}">doi</a>
+      {%- endif -%}
+      {%- if entry.arxiv -%}
+        <a class="pill" href="https://arxiv.org/abs/{{ entry.arxiv }}">wp</a>
+      {%- endif -%}
+    {%- endif -%}
+    {%- if entry.pdf -%}
+      {%- if entry.pdf contains '://' -%}
+        <a class="pill" href="{{ entry.pdf }}">pdf</a>
+      {%- else -%}
+        <a class="pill" href="{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}">pdf</a>
+      {%- endif -%}
+    {%- endif -%}
+    {%- if entry.code -%}
+      <a class="pill" href="{{ entry.code }}">code</a>
+    {%- endif -%}
+    {%- if entry.bibtex_show -%}
+      <a class="pill bib-toggle" role="button" tabindex="0" aria-expanded="false">bib</a>
+    {%- endif -%}
+    {%- if entry.type == 'article' -%}
+      {%- capture pub_total -%}{% bibliography_count --query @article %}{%- endcapture -%}
+      {%- assign pub_num = pub_total | minus: index | plus: 1 -%}
+      <span class="pubindex">(#{{ pub_num }})</span>
+    {%- endif -%}
+  </div>
+  {%- if entry.bibtex_show -%}
+    <div class="pub-bibtex" hidden>
+      <button class="bib-copy" type="button" aria-label="Copy BibTeX to clipboard">copy</button>
+      <pre>{{ entry.bibtex | hideCustomBibtex | escape }}</pre>
+    </div>
+  {%- endif -%}
+</div>

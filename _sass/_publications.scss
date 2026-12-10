@@ -1,0 +1,306 @@
+/*******************************************************************************
+ * Publication and bibliography styles
+ ******************************************************************************/
+
+@use "variables" as v;
+
+.publications {
+  margin-top: 2rem;
+
+  h1 {
+    color: var(--global-theme-color);
+    font-size: 2rem;
+    text-align: center;
+    margin-top: 1em;
+    margin-bottom: 1em;
+  }
+
+  h2 {
+    margin-bottom: 1rem;
+
+    span {
+      font-size: 1.5rem;
+    }
+  }
+
+  h2.bibliography {
+    color: var(--global-divider-color);
+    text-align: right;
+  }
+
+  ol.bibliography {
+    list-style: none;
+    padding: 0;
+    margin-top: 0;
+
+    li {
+      position: relative;
+      margin-bottom: 0;
+      padding-top: 0.375em;
+      padding-bottom: 0.375em;
+
+      .row {
+        position: relative;
+        margin-left: 0;
+        margin-right: 0;
+
+        &::before {
+          content: "";
+          position: absolute;
+          left: 0;
+          top: 0;
+          bottom: 0;
+          width: 0.25em;
+          background-color: var(--global-text-color);
+          opacity: 1;
+        }
+      }
+
+      div[class^="col-"] {
+        padding-left: 1em;
+        padding-right: 0;
+      }
+
+      .preview {
+        display: inline-block;
+      }
+
+      .abbr {
+        margin-bottom: 0.5rem;
+
+        // Venue badge as subtle outline rather than filled block
+        abbr {
+          display: inline-block;
+          background-color: transparent;
+          border: 1px solid var(--global-divider-color);
+          margin-bottom: 0.5rem;
+          color: var(--global-text-color-light) !important;
+
+          a {
+            color: inherit;
+
+            &:hover {
+              text-decoration: none;
+            }
+          }
+        }
+
+        .award {
+          color: var(--global-theme-color) !important;
+          border: 1px solid var(--global-chip-border-color);
+        }
+      }
+
+      .pub-title-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 0;
+      }
+
+      .title {
+        // Garamond medium, upright — the venue (.periodical) is the italic element
+        font-style: normal;
+        font-weight: 500;
+        font-size: 1.1rem;
+        font-family: "EB Garamond", Georgia, "Times New Roman", Times, serif;
+        display: block;
+        flex: 1 1 auto;
+        padding-right: 1rem;
+        line-height: 1.35;
+
+        &::after {
+          content: "";
+        }
+      }
+
+      .pub-year {
+        display: inline;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.65rem;
+        vertical-align: baseline;
+        color: var(--global-text-color);
+        opacity: 0.6;
+        white-space: nowrap;
+      }
+
+      .author {
+        display: block;
+        line-height: 1.35;
+        margin-top: 0.2rem;
+        font-size: 0.85rem;
+        // Sans muted; self-author (em) upright semibold below
+        font-family: "IBM Plex Sans", sans-serif;
+        color: var(--global-text-color-light);
+
+        a {
+          color: var(--global-text-color-light);
+          border-bottom: 1px dashed var(--global-text-color-light);
+
+          &:hover {
+            border-bottom-style: solid;
+            text-decoration: none;
+          }
+        }
+
+        > em {
+          font-style: normal;
+          font-weight: 600;
+          color: var(--global-text-color);
+        }
+
+        > span.more-authors {
+          color: var(--global-text-color);
+          text-decoration: underline;
+          text-decoration-style: dashed;
+          text-decoration-thickness: 1px;
+          text-underline-offset: 3px;
+          cursor: pointer;
+
+          &:hover {
+            text-decoration: none;
+            opacity: 0.4;
+          }
+        }
+      }
+
+      .pub-venue {
+        margin-top: 0.15rem;
+        font-size: 0.65rem;
+        white-space: normal;
+        word-break: break-word;
+      }
+
+      .pub-meta-line {
+        line-height: 1.6;
+        vertical-align: baseline;
+      }
+
+      .pub-sep {
+        display: inline;
+        font-size: 0.65rem;
+        vertical-align: baseline;
+        margin: 0 0.3em;
+        color: var(--global-text-color-light);
+      }
+
+      .periodical {
+        display: inline;
+        // Venue: italic muted (sans), replaces the former mono treatment
+        font-family: "IBM Plex Sans", sans-serif;
+        font-style: italic;
+        font-size: 0.65rem;
+        vertical-align: baseline;
+        text-transform: none;
+        letter-spacing: 0;
+        color: var(--global-text-color-light);
+
+        &:not(:empty)::before {
+          content: "";
+        }
+      }
+
+      .links {
+        display: inline;
+
+        // Middot separators read as noise between bordered pills — hide them
+        .pub-sep {
+          display: none;
+        }
+
+        // Link buttons as small mono outline pills
+        a.btn {
+          display: inline-block;
+          vertical-align: baseline;
+          font-family: "IBM Plex Mono", monospace;
+          font-size: 0.65rem;
+          font-weight: normal;
+          line-height: 1.5;
+          text-transform: none;
+          color: var(--global-text-color-light);
+          background-color: transparent;
+          border: 1px solid var(--global-divider-color);
+          border-radius: 999px;
+          padding: 0 0.5rem;
+          margin: 0 0.1rem;
+          box-shadow: none !important;
+          text-decoration: none;
+          &:hover {
+            color: var(--global-theme-color);
+            border-color: var(--global-theme-color);
+            text-decoration: none;
+            opacity: 1;
+          }
+        }
+
+        a.award.btn {
+          color: var(--global-highlight-color);
+          border-color: var(--global-highlight-color);
+        }
+      }
+
+      .badges {
+        padding-bottom: 0.5rem;
+        span {
+          display: inline-block;
+          color: v.$black-color;
+          height: 100%;
+          padding-right: 0.5rem;
+          vertical-align: middle;
+
+          &:hover {
+            text-decoration: underline;
+          }
+        }
+      }
+
+      .hidden {
+        font-size: 0.875rem;
+        max-height: 0px;
+        overflow: hidden;
+        text-align: justify;
+        transition-property: 0.15s ease;
+        -moz-transition: 0.15s ease;
+        -ms-transition: 0.15s ease;
+        -o-transition: 0.15s ease;
+        transition: all 0.15s ease;
+
+        p {
+          line-height: 1.4em;
+          margin: 10px;
+        }
+
+        pre {
+          font-size: 0.6rem;
+          line-height: 1.4em;
+          margin-top: 0.5rem;
+          padding: 10px;
+        }
+      }
+
+      .hidden.open {
+        max-height: 100em;
+        transition-property: 0.15s ease;
+        -moz-transition: 0.15s ease;
+        -ms-transition: 0.15s ease;
+        -o-transition: 0.15s ease;
+        transition: all 0.15s ease;
+      }
+
+      div.abstract {
+        border: none !important;
+      }
+    }
+    div.award.hidden {
+      border: dashed 1px var(--global-bg-color);
+    }
+    div.award.hidden.open {
+      border-color: var(--global-highlight-color);
+    }
+  }
+}
+
+.citation,
+.citation-number {
+  color: var(--global-theme-color);
+}

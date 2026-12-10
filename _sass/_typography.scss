@@ -1,0 +1,190 @@
+/*******************************************************************************
+ * Typography styles: Headings, text, links, tables, blockquotes
+ ******************************************************************************/
+
+@use "variables" as v;
+
+html {
+  // 17px base: sized for IBM Plex Sans body (18px was tuned for Garamond's small x-height)
+  font-size: 17px;
+}
+
+body {
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 1rem;
+}
+
+// Headings: EB Garamond at medium (500), never bold — emphasis via italic + size
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "EB Garamond", Georgia, "Times New Roman", Times, serif;
+  font-weight: 500;
+  color: var(--global-text-color);
+}
+
+h1 {
+  font-size: 1.6rem;
+  font-style: italic;
+  font-weight: 500;
+}
+h2 {
+  font-size: 1.4rem;
+  font-style: italic;
+  font-weight: 500;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--global-heading-border-color);
+}
+h3 {
+  font-size: 1.2rem;
+  font-style: italic;
+  font-weight: 500;
+}
+h4 {
+  font-size: 1.1rem;
+}
+h5 {
+  font-size: 1rem;
+}
+h6 {
+  font-size: 0.95rem;
+}
+
+p,
+em,
+div,
+li,
+span,
+strong {
+  color: var(--global-text-color);
+}
+
+li {
+  margin-bottom: 0.35rem;
+}
+
+hr {
+  border-top: 1px solid var(--global-divider-color);
+}
+
+table {
+  td,
+  th {
+    font-size: 1rem;
+    padding: 1px 1rem 1px 0;
+  }
+
+  th {
+    // 600 instead of bold: 700 is no longer loaded from Google Fonts
+    font-weight: 600;
+  }
+}
+
+a,
+table.table a {
+  color: var(--global-link-color);
+  text-decoration: underline solid currentColor;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  border-radius: 2px;
+
+  &:hover {
+    color: var(--global-link-hover-color);
+    background: var(--global-link-marker-color);
+  }
+
+  &:hover:after :not(.nav-item.dropdown) {
+    width: 100%;
+  }
+}
+
+.table-dark {
+  background-color: transparent;
+  &.table-bordered {
+    border: 1px solid var(--global-divider-color) !important;
+  }
+}
+
+blockquote {
+  background: transparent;
+  border-left: 0.25em solid var(--global-text-color);
+  margin: 0.75em 0;
+  padding: 0.5em 1em;
+  font-size: 1rem;
+  color: var(--global-text-color);
+
+  p {
+    margin-bottom: 0;
+  }
+
+  /* Tips, warnings, and dangers blockquotes */
+  &.block-tip {
+    border-color: var(--global-tip-block);
+    background-color: var(--global-tip-block-bg);
+
+    em,
+    li,
+    p,
+    strong {
+      color: var(--global-tip-block-text);
+    }
+
+    a,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      color: var(--global-tip-block-title);
+    }
+  }
+
+  &.block-warning {
+    border-color: var(--global-warning-block);
+    background-color: var(--global-warning-block-bg);
+
+    em,
+    li,
+    p,
+    strong {
+      color: var(--global-warning-block-text);
+    }
+
+    a,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      color: var(--global-warning-block-title);
+    }
+  }
+
+  &.block-danger {
+    border-color: var(--global-danger-block);
+    background-color: var(--global-danger-block-bg);
+
+    em,
+    li,
+    p,
+    strong {
+      color: var(--global-danger-block-text);
+    }
+
+    a,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      color: var(--global-danger-block-title);
+    }
+  }
+}

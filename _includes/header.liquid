@@ -1,0 +1,50 @@
+{% comment %}
+  Site header — sticky translucent header with wordmark, optional page links
+  (shown automatically if more than one page sets `nav: true`), email icon
+  (when configured in _data/socials.yml), and tri-state theme toggle.
+{% endcomment %}
+{% if site.title == 'blank' %}
+  {% capture site_name %}{{ site.first_name }}{% if site.middle_name %} {{ site.middle_name }}{% endif %} {{ site.last_name }}{% endcapture %}
+{% else %}
+  {% assign site_name = site.title %}
+{% endif %}
+{% assign nav_pages = site.pages | where: 'nav', true | sort: 'nav_order' %}
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="{{ site_name }}"
+      ><span class="wm-full">{{ site_name }}</span
+      ><span class="wm-mono">
+        {{- site.first_name | slice: 0 -}}
+        {{- site.last_name | slice: 0 -}}
+      </span></a
+    >
+    <nav class="nav" aria-label="Primary">
+      {% if nav_pages.size > 1 %}
+        <span class="nav-links">
+          {% for p in nav_pages %}
+            <a
+              href="{{ p.url | relative_url }}"
+              {% if page.url == p.url %}
+                aria-current="page"
+              {% endif %}
+            >
+              {{- p.title -}}
+            </a>
+          {% endfor %}
+        </span>
+      {% endif %}
+      <span class="nav-icons">
+        {% if site.data.socials.email %}
+          <a href="mailto:{{ site.data.socials.email | encode_email }}" aria-label="Email" title="Email">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>
+            </svg>
+          </a>
+        {% endif %}
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+          <svg class="icon" id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"></svg>
+        </button>
+      </span>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 448" role="img" aria-label="Portrait placeholder">
+  <rect width="400" height="448" fill="#f2f2f0"/>
+  <circle cx="200" cy="170" r="58" fill="#d8dce0"/>
+  <path d="M96 384c14-72 56-106 104-106s90 34 104 106" fill="#d8dce0"/>
+  <text x="200" y="424" text-anchor="middle" fill="#7d838a" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="13" letter-spacing="1.2">PORTRAIT PLACEHOLDER</text>
+</svg>

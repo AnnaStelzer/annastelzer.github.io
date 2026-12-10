@@ -1,0 +1,38 @@
+{% comment %}
+  Site footer — profile links from _data/socials.yml, Legal notice link,
+  and author colophon from _config.yml.
+{% endcomment %}
+{% capture author_name %}{{ site.first_name }}{% if site.middle_name %} {{ site.middle_name }}{% endif %} {{ site.last_name }}{% endcapture %}
+{% capture social_links %}
+  {% if site.data.socials.scholar_userid %}
+    <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Google Scholar</a>
+  {% endif %}
+  {% if site.data.socials.semanticscholar_id %}
+    <a href="https://www.semanticscholar.org/author/{{ site.data.socials.semanticscholar_id }}">Semantic Scholar</a>
+  {% endif %}
+  {% if site.data.socials.repec %}
+    <a href="{{ site.data.socials.repec.url }}">RePEc</a>
+  {% endif %}
+  {% if site.data.socials.orcid_id %}
+    <a href="https://orcid.org/{{ site.data.socials.orcid_id }}">ORCID</a>
+  {% endif %}
+  {% if site.data.socials.github_username %}
+    <a href="https://github.com/{{ site.data.socials.github_username }}">GitHub</a>
+  {% endif %}
+  {% if site.data.socials.linkedin_username %}
+    <a href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}/">LinkedIn</a>
+  {% endif %}
+{% endcapture %}
+{% assign social_links_clean = social_links | strip %}
+<footer>
+  <div class="wrap foot-inner">
+    <nav class="foot-links" aria-label="Footer">
+      {% if social_links_clean != '' %}
+        {{ social_links_clean }}
+        <span class="foot-sep" aria-hidden="true">&middot;</span>
+      {% endif %}
+      <a href="{{ '/legal/' | relative_url }}">Legal notice</a>
+    </nav>
+    <div class="colophon">{{ author_name }}</div>
+  </div>
+</footer>

@@ -1,0 +1,88 @@
+# Drives the single-page Home sections and sticky TOC (see _layouts/home.liquid).
+# Each section has:
+#   - id:    HTML anchor id (used by the sticky TOC, mobile dropdown, and scroll-spy)
+#   - nav:   short label shown in the TOC
+#   - title: section heading (h2)
+#   - type:  optional; set `type: bibliography` to render _bibliography/papers.bib
+#            via jekyll-scholar (using `groups:`).
+#   - blocks (for standard sections):
+#       * type: entry    -> role / org / date row (.entry); use `roles:` (list of
+#                           role/date pairs) to stack multiple titles at one org;
+#                           optional `bar_start:` sets a start MM/YYYY for the
+#                           timeline bar when `date:` shows only completion date;
+#                           optional `thesis:` adds an italic subtitle line;
+#                           optional `amount:` + `pill_label:`/`pill_url:` for grants
+#       * type: sub      -> serif-italic subheading (.sub)
+#       * type: deflist  -> label/value rows (.deflist), taking `val:` or `items:`
+#       * type: personal -> callout box (.personal) with `k:` and `text:`
+
+sections:
+  - id: cv
+    nav: CV
+    title: Curriculum vitae
+    blocks:
+      - type: entry
+        role: "Current Position (Placeholder)"
+        org: "Department, University / Institution"
+        date: "10/2024&ndash;"
+      - type: entry
+        role: "Previous Position (Placeholder)"
+        org: "Department, University / Institution"
+        date: "10/2021&ndash;09/2024"
+
+  - id: education
+    nav: Education
+    title: Education
+    blocks:
+      - type: entry
+        role: "Ph.D., Economics (Placeholder)"
+        org: "University"
+        thesis: "Dissertation title placeholder"
+        bar_start: "10/2020"
+        date: "09/2024"
+      - type: entry
+        role: "M.Sc., Economics (Placeholder)"
+        org: "University"
+        bar_start: "10/2018"
+        date: "06/2020"
+
+  - id: research
+    nav: Research
+    title: Research
+    type: bibliography
+    groups:
+      - id: working
+        title: Working papers
+        query: "@unpublished"
+      - id: published
+        title: Published papers
+        query: "@article"
+        filter: true
+
+  - id: teaching
+    nav: Teaching
+    title: Teaching
+    blocks:
+      - type: deflist
+        rows:
+          - label: "Graduate"
+            items:
+              - text: "Course Title Placeholder"
+                meta: "University &middot; 2025&ndash;"
+          - label: "Undergraduate"
+            items:
+              - text: "Course Title Placeholder"
+                meta: "University &middot; 2024&ndash;"
+
+  - id: activities
+    nav: Activities
+    title: Activities
+    blocks:
+      - type: sub
+        text: "Service &amp; memberships"
+      - type: deflist
+        rows:
+          - label: "Memberships"
+            val: "Placeholder Association 1, Placeholder Association 2"
+          - label: "Referee"
+            val: "Placeholder Journal 1, Placeholder Journal 2"

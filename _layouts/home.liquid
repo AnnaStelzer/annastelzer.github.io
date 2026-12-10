@@ -1,0 +1,198 @@
+{% comment %}
+  Single-page Home layout.
+  The hero eyebrow comes from page.subtitle, the bio from the page content
+  (_pages/about.md), the photo from page.profile.image, and the profile-link
+  strip from _data/socials.yml. All main sections (CV, Education, Research,
+  Teaching, Activities, ...) and the sticky TOC / mobile dropdown are driven
+  by _data/cv.yml. Sections with `type: bibliography` render _bibliography/papers.bib
+  via jekyll-scholar using _layouts/bib.liquid.
+{% endcomment %}
+{% capture author_name %}{{ site.first_name }}{% if site.middle_name %} {{ site.middle_name }}{% endif %} {{ site.last_name }}{% endcapture %}
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}" data-theme="light">
+  <head>
+    {% include head.liquid %}
+  </head>
+  <body class="home">
+    <div class="sticky-stack">
+      {% include header.liquid %}
+      {% include section-nav.liquid sections=site.data.cv.sections label_key='nav' default_label='Home' %}
+    </div>
+
+    <main>
+      <section class="hero wrap">
+        <div class="hero-grid">
+          <div class="hero-text">
+            <p class="eyebrow">{{ page.subtitle }}</p>
+            {% if page.headline %}
+              <h1>{{ page.headline }}</h1>
+            {% endif %}
+            {{ content }}
+          </div>
+          <div class="hero-photo">
+            <div class="frame">
+              <img
+                {% if page.profile.image_dark %}
+                  class="only-light"
+                {% endif %}
+                src="{{ page.profile.image | default: 'prof_pic_placeholder.svg' | prepend: '/assets/img/' | relative_url }}"
+                alt="{{ author_name }}"
+                {% if page.profile.credit %}
+                  title="{{ page.profile.credit }}"
+                {% endif %}
+              >
+              {% if page.profile.image_dark %}
+                <img
+                  class="only-dark"
+                  src="{{ page.profile.image_dark | prepend: '/assets/img/' | relative_url }}"
+                  alt="{{ author_name }}"
+                  {% if page.profile.credit %}
+                    title="{{ page.profile.credit }}"
+                  {% endif %}
+                >
+              {% endif %}
+            </div>
+            <nav class="profiles" aria-label="Academic profiles">
+              {% if site.data.socials.scholar_userid %}
+                <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Google Scholar</a>
+              {% endif %}
+              {% if site.data.socials.repec %}
+                <a href="{{ site.data.socials.repec.url }}">{{ site.data.socials.repec.title }}</a>
+              {% endif %}
+              {% if site.data.socials.orcid_id %}
+                <a href="https://orcid.org/{{ site.data.socials.orcid_id }}">ORCID</a>
+              {% endif %}
+              {% if site.data.socials.github_username %}
+                <a href="https://github.com/{{ site.data.socials.github_username }}">GitHub</a>
+              {% endif %}
+              {% if site.data.socials.linkedin_username %}
+                <a href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}/">LinkedIn</a>
+              {% endif %}
+            </nav>
+          </div>
+        </div>
+      </section>
+
+      <div class="wrap layout">
+        <aside class="toc">
+          <nav aria-label="Sections">
+            <ul>
+              {% for s in site.data.cv.sections %}
+                <li>
+                  <a href="#{{ s.id }}">{{ s.nav }}</a>
+                </li>
+              {% endfor %}
+            </ul>
+          </nav>
+        </aside>
+
+        <div class="content">
+          {% for s in site.data.cv.sections %}
+            <section class="block" id="{{ s.id }}">
+              <h2>{{ s.title }}</h2>
+              <div class="block-rule"></div>
+              {% if s.type == 'bibliography' %}
+                {% for g in s.groups %}
+                  {% capture g_count %}{% bibliography_count --query {{ g.query }} %}{% endcapture %}
+                  {% assign g_n = g_count | strip | plus: 0 %}
+                  {% if g_n > 0 %}
+                    <div class="pub-group" id="{{ g.id }}">
+                      {% if g.filter %}
+                        <div class="sub-head">
+                          <div class="sub">{{ g.title }}</div>
+                          {% include pub_filter.liquid %}
+                        </div>
+                      {% else %}
+                        <div class="sub">{{ g.title }}</div>
+                      {% endif %}
+                      {% bibliography --query {{ g.query }} %}
+                      {% if g.filter %}
+                        <p id="pubFilterEmpty" class="pub-filter-empty" hidden>No matching publications.</p>
+                      {% endif %}
+                    </div>
+                  {% endif %}
+                {% endfor %}
+              {% elsif s.id == 'cv' or s.id == 'education' %}
+                {% include cv_timeline_entries.liquid blocks=s.blocks %}
+              {% else %}
+                {% for b in s.blocks %}
+                  {% case b.type %}
+                    {% when 'entry' %}
+                      {% if b.roles %}
+                        <div class="entry entry-stack">
+                          {% for r in b.roles %}
+                            <span class="role{% unless forloop.first %} prev{% endunless %}">{{ r.role }}</span>
+                            <div class="entry-date{% unless forloop.first %} prev{% endunless %}">{{ r.date }}</div>
+                          {% endfor %}
+                          <span class="org">{{ b.org }}</span>
+                        </div>
+                      {% else %}
+                        <div class="entry">
+                          <div class="entry-main">
+                            <span class="role">{{ b.role }}</span>
+                            {%- if b.amount -%}
+                              <span class="grant-meta">
+                                <span class="grant-sum">{{ b.amount }}</span>
+                                {%- if b.org %} &middot; {{ b.org }}{% endif -%}
+                                {%- if b.pill_url %}
+                                  {%- if b.pill_url contains '://' -%}
+                                    <a class="pill" href="{{ b.pill_url }}">{{ b.pill_label }}</a>
+                                  {%- else -%}
+                                    <a class="pill" href="{{ b.pill_url | relative_url }}">{{ b.pill_label }}</a>
+                                  {%- endif -%}
+                                {%- endif -%}
+                              </span>
+                            {%- else -%}
+                              <span class="org">{{ b.org }}</span>
+                            {%- endif -%}
+                          </div>
+                          <div class="entry-date">{{ b.date }}</div>
+                        </div>
+                      {% endif %}
+                    {% when 'sub' %}
+                      <div class="sub">{{ b.text }}</div>
+                    {% when 'deflist' %}
+                      <dl class="deflist">
+                        {% for r in b.rows %}
+                          <div class="row">
+                            <div class="label">{{ r.label }}</div>
+                            {% if r.items %}
+                              <div class="val deflist-items">
+                                {% for it in r.items %}
+                                  <div class="deflist-item">
+                                    <span class="deflist-item-main">
+                                      {{- it.text -}}
+                                      {%- if it.pill_url %}
+                                        <a class="pill" href="{{ it.pill_url }}">{{ it.pill_label }}</a>
+                                      {%- endif -%}
+                                    </span>
+                                    {% if it.meta %}
+                                      <span class="deflist-item-meta">{{ it.meta }}</span>
+                                    {% endif %}
+                                  </div>
+                                {% endfor %}
+                              </div>
+                            {% else %}
+                              <div class="val">{{ r.val }}</div>
+                            {% endif %}
+                          </div>
+                        {% endfor %}
+                      </dl>
+                    {% when 'personal' %}
+                      <div class="personal">
+                        <p>
+                          <span class="k">{{ b.k }}</span>{{ b.text }}
+                        </p>
+                      </div>
+                  {% endcase %}
+                {% endfor %}
+              {% endif %}
+            </section>
+          {% endfor %}
+        </div>
+      </div>
+    </main>
+
+    {% include footer.liquid %}
+  </body>
+</html>

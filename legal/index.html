@@ -15,7 +15,7 @@
         "name": "Anna Stelzer",
         "@context": "https://schema.org"
     }
-  </script> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <link rel="stylesheet" href="/assets/css/bootstrap.min.css?v=a4b3f509e79c54a512b890d73235ef04"> <link rel="stylesheet" href="/assets/css/mdb.min.css?v=62a43d1430ddb46fc4886f9d0e3b49b8"> <link defer rel="stylesheet" href="/assets/css/academicons.min.css?v=f0b7046b84e425c55f3463ac249818f5"> <link defer rel="stylesheet" href="/assets/css/scholar-icons.css?v=62b2ac103a88034e6882a5be5f3e2772"> <link rel="stylesheet" href="/assets/css/fonts.css?v=bff10c2b50320c7b5666f1cfc53aaced"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/img/favicon.svg?v=08f85c76bf7bd72088d9fe9ee658633f"> <link rel="stylesheet" href="/assets/css/main.css?v=d41d8cd98f00b204e9800998ecf8427e"> <link rel="canonical" href="https://annastelzer.github.io/legal/"> <meta name="theme-color" content="#ffffff"> <script>
+  </script> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <link rel="stylesheet" href="/assets/css/bootstrap.min.css?v=a4b3f509e79c54a512b890d73235ef04"> <link rel="stylesheet" href="/assets/css/mdb.min.css?v=62a43d1430ddb46fc4886f9d0e3b49b8"> <link defer rel="stylesheet" href="/assets/css/academicons.min.css?v=1796997801"> <link defer rel="stylesheet" href="/assets/css/scholar-icons.css?v=1796997801"> <link rel="stylesheet" href="/assets/css/fonts.css?v=bff10c2b50320c7b5666f1cfc53aaced"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/img/favicon.svg?v=08f85c76bf7bd72088d9fe9ee658633f"> <link rel="stylesheet" href="/assets/css/main.css?v=1796997801"> <link rel="canonical" href="https://annastelzer.github.io/legal/"> <meta name="theme-color" content="#ffffff"> <script>
   (function () {
     var root = document.documentElement;
     var mql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
@@ -216,6 +216,7 @@
             var pub = li.querySelector('.pub');
             var hay = [
               pub && pub.getAttribute('data-abbr') ? pub.getAttribute('data-abbr') : '',
+              pub && pub.getAttribute('data-year') ? pub.getAttribute('data-year') : '',
               pub && pub.querySelector('.title') ? pub.querySelector('.title').textContent : '',
               pub && pub.querySelector('.authors') ? pub.querySelector('.authors').textContent : '',
               pub && pub.querySelector('.kind') ? pub.querySelector('.kind').textContent : '',
@@ -230,6 +231,13 @@
               visible.push(li);
             } else {
               li.setAttribute('hidden', '');
+            }
+          });
+          pfSection.querySelectorAll('[data-year-group]').forEach(function (grp) {
+            if (grp.querySelector('.bibliography > li:not([hidden])')) {
+              grp.removeAttribute('hidden');
+            } else {
+              grp.setAttribute('hidden', '');
             }
           });
           if (pfCount) {

@@ -8,7 +8,7 @@ nav_order: 1
 subtitle: Monetary Policy Division &middot; Oesterreichische Nationalbank (OeNB)
 headline: Welcome
 profile:
-  image: prof_pic_placeholder.svg
+  image: prof_pic.jpg
   # image_dark: prof_pic_dark.jpg
   # credit: "&copy; Photographer / Institution"
 ---

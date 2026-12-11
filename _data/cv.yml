@@ -143,7 +143,15 @@ sections:
       - type: deflist
         rows:
           - label: "Journals"
-            val: "Economic Modelling, Empirical Economics, International Economics, Journal of Applied Econometrics, Macroeconomic Dynamics, Prague Economic Papers, Public Sector Economics, The Journal of Economic Inequality"
+            grid:
+              - "Economic Modelling"
+              - "Empirical Economics"
+              - "International Economics"
+              - "Journal of Applied Econometrics"
+              - "Macroeconomic Dynamics"
+              - "Prague Economic Papers"
+              - "Public Sector Economics"
+              - "The Journal of Economic Inequality"
           - label: "Committees"
             items:
               - text: "Juror, Grete Rehor Price (OeNB representative)"

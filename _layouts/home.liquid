@@ -54,19 +54,29 @@
             </div>
             <nav class="profiles" aria-label="Academic profiles">
               {% if site.data.socials.scholar_userid %}
-                <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Google Scholar</a>
+                <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}" aria-label="Google Scholar">
+                  <i class="ai ai-google-scholar" aria-hidden="true"></i><span class="prof-label-wrap"><span class="prof-label">Scholar</span></span>
+                </a>
               {% endif %}
               {% if site.data.socials.repec %}
-                <a href="{{ site.data.socials.repec.url }}">{{ site.data.socials.repec.title }}</a>
+                <a href="{{ site.data.socials.repec.url }}" aria-label="{{ site.data.socials.repec.title }}">
+                  <i class="ai ai-ideas-repec" aria-hidden="true"></i><span class="prof-label-wrap"><span class="prof-label">RePEc</span></span>
+                </a>
               {% endif %}
               {% if site.data.socials.orcid_id %}
-                <a href="https://orcid.org/{{ site.data.socials.orcid_id }}">ORCID</a>
+                <a href="https://orcid.org/{{ site.data.socials.orcid_id }}" aria-label="ORCID">
+                  <i class="ai ai-orcid" aria-hidden="true"></i><span class="prof-label-wrap"><span class="prof-label">ORCID</span></span>
+                </a>
               {% endif %}
               {% if site.data.socials.github_username %}
-                <a href="https://github.com/{{ site.data.socials.github_username }}">GitHub</a>
+                <a href="https://github.com/{{ site.data.socials.github_username }}" aria-label="GitHub">
+                  <i class="si si-github" aria-hidden="true"></i><span class="prof-label-wrap"><span class="prof-label">GitHub</span></span>
+                </a>
               {% endif %}
               {% if site.data.socials.linkedin_username %}
-                <a href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}/">LinkedIn</a>
+                <a href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}/" aria-label="LinkedIn">
+                  <i class="si si-linkedin" aria-hidden="true"></i><span class="prof-label-wrap"><span class="prof-label">LinkedIn</span></span>
+                </a>
               {% endif %}
             </nav>
           </div>
@@ -102,12 +112,41 @@
                           <div class="sub">{{ g.title }}</div>
                           {% include pub_filter.liquid %}
                         </div>
+                        {% capture pub_bib %}{% bibliography --query {{ g.query }} %}{% endcapture %}
+                        {% assign pub_chunks = pub_bib | split: '<!-- PUB_YEAR:' %}
+                        {% assign seen_years = '|' %}
+                        {% for chunk in pub_chunks offset: 1 %}
+                          {% assign yr = chunk | split: '-->' | first | strip %}
+                          {% assign yr_token = '|' | append: yr | append: '|' %}
+                          {% unless seen_years contains yr_token %}
+                            {% assign seen_years = seen_years | append: yr | append: '|' %}
+                          {% endunless %}
+                        {% endfor %}
+                        {% assign pub_years = seen_years | split: '|' %}
+                        {% for grp_yr in pub_years %}
+                          {% if grp_yr != '' %}
+                            <div class="pub-year-group" data-year-group="{{ grp_yr }}">
+                              <div class="pub-year-head">
+                                <span class="pub-year-label">{{ grp_yr }}</span>
+                                <span class="pub-year-line"></span>
+                              </div>
+                              <ol class="bibliography">
+                                {% for chunk in pub_chunks offset: 1 %}
+                                  {% assign yr_raw = chunk | split: '-->' | first %}
+                                  {% assign yr = yr_raw | strip %}
+                                  {% if yr == grp_yr %}
+                                    {% assign li_body = chunk | remove_first: yr_raw | remove_first: '-->' | split: '</li>' | first %}
+                                    <li>{{ li_body }}</li>
+                                  {% endif %}
+                                {% endfor %}
+                              </ol>
+                            </div>
+                          {% endif %}
+                        {% endfor %}
+                        <p id="pubFilterEmpty" class="pub-filter-empty" hidden>No matching publications.</p>
                       {% else %}
                         <div class="sub">{{ g.title }}</div>
-                      {% endif %}
-                      {% bibliography --query {{ g.query }} %}
-                      {% if g.filter %}
-                        <p id="pubFilterEmpty" class="pub-filter-empty" hidden>No matching publications.</p>
+                        {% bibliography --query {{ g.query }} %}
                       {% endif %}
                     </div>
                   {% endif %}
@@ -171,6 +210,27 @@
                                     {% endif %}
                                   </div>
                                 {% endfor %}
+                              </div>
+                            {% elsif r.grid %}
+                              {% assign total_items = r.grid.size %}
+                              {% if r.grid_note %}
+                                {% assign total_items = total_items | plus: 1 %}
+                              {% endif %}
+                              {% assign col1_count = total_items | plus: 1 | divided_by: 2 %}
+                              <div class="val deflist-cols">
+                                <ul class="deflist-col">
+                                  {% for item in r.grid limit: col1_count %}
+                                    <li>{{ item }}</li>
+                                  {% endfor %}
+                                </ul>
+                                <ul class="deflist-col">
+                                  {% for item in r.grid offset: col1_count %}
+                                    <li>{{ item }}</li>
+                                  {% endfor %}
+                                  {% if r.grid_note %}
+                                    <li class="deflist-grid-note">{{ r.grid_note }}</li>
+                                  {% endif %}
+                                </ul>
                               </div>
                             {% else %}
                               <div class="val">{{ r.val }}</div>

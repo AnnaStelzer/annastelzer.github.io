@@ -16,6 +16,20 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/";
           },
+        },{id: "nav-research",
+          title: "Research",
+          description: "Working papers, journal publications, conference presentations, and refereeing by Anna Stelzer.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/research/";
+          },
+        },{id: "nav-policy",
+          title: "Policy",
+          description: "Policy publications, Eurosystem working groups, and central-bank outreach by Anna Stelzer at the Oesterreichische Nationalbank (OeNB).",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/policy/";
+          },
         },{
         id: 'social-email',
         title: 'email',

@@ -1,3 +1,76 @@
+# Google Scholar citation counts, written by bin/update_scholar_citations.py.
 metadata:
-  last_updated:
-papers: {}
+  last_updated: '2026-12-12'
+  total_citations: 95
+  h_index: 5
+  i10_index: 2
+  by_year:
+    - year: '2019'
+      citations: 1
+    - year: '2020'
+      citations: 1
+    - year: '2021'
+      citations: 2
+    - year: '2022'
+      citations: 3
+    - year: '2023'
+      citations: 8
+    - year: '2024'
+      citations: 13
+    - year: '2025'
+      citations: 25
+    - year: '2026'
+      citations: 40
+papers:
+  'bPKFQ3oAAAAJ:0EnyYjriUFMC':
+    title: 'Understanding central bank balance sheets: drivers, determinants, and projections of the OeNB’s profits and losses'
+    year: '2025'
+    citations: 1
+  'bPKFQ3oAAAAJ:2osOgNQ5qMEC':
+    title: 'On the effectiveness of the European Central Bank’s conventional and unconventional policies under uncertainty'
+    year: '2021'
+    citations: 51
+  'bPKFQ3oAAAAJ:Tyk-4Ss8FVUC':
+    title: 'Heterogeneous effects of monetary policy in the euro area'
+    year: '2022'
+    citations: 0
+  'bPKFQ3oAAAAJ:Y0pCki6q_DkC':
+    title: 'Direct Gaussian Process Predictive Regressions with Mixed Frequency Data'
+    year: '2026'
+    citations: 12
+  'bPKFQ3oAAAAJ:YOwf2qJgpHMC':
+    title: 'Are there asymmetries in euro area monetary policy transmission?'
+    year: '2026'
+    citations: 1
+  'bPKFQ3oAAAAJ:YsMSGLbcyi4C':
+    title: 'How can a decline in R* be reversed? Productivity, retirement age, and the green transition'
+    year: '2024'
+    citations: 1
+  'bPKFQ3oAAAAJ:_FxGoFyzp5QC':
+    title: 'High-frequency and heteroskedasticity identification in multicountry models: Revisiting spillovers of monetary shocks'
+    year: '2025'
+    citations: 4
+  'bPKFQ3oAAAAJ:d1gkVwhDpl0C':
+    title: 'Predicting credit default probabilities using machine learning techniques in the face of unequal class distributions'
+    year: '2019'
+    citations: 2
+  'bPKFQ3oAAAAJ:eQOLeE2rZwMC':
+    title: 'Unconventional Monetary Policy: A Critical Assessment of the Empirical Literature'
+    year: '2025'
+    citations: 1
+  'bPKFQ3oAAAAJ:roLk4NBRz8UC':
+    title: 'Conditional dynamics of monetary policy shocks: the mitigating role of macroprudential policy in CESEE'
+    year: '2025'
+    citations: 5
+  'bPKFQ3oAAAAJ:u5HHmVD_uO8C':
+    title: 'Implications of macroeconomic volatility in the Euro area'
+    year: '2018'
+    citations: 6
+  'bPKFQ3oAAAAJ:ufrVoPGSRksC':
+    title: 'Scenario analysis with multivariate Bayesian machine learning models'
+    year: '2025'
+    citations: 9
+  'bPKFQ3oAAAAJ:zYLM7Y9cAGgC':
+    title: 'Monetary policy and the joint distribution of income and wealth: The heterogeneous case of the euro area'
+    year: '2023'
+    citations: 2

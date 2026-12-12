@@ -306,8 +306,14 @@ li {
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 248px;
-  gap: 48px;
+  gap: 0 48px;
   align-items: start;
+}
+.hero-head {
+  grid-column: 1 / -1;
+}
+.hero-bio {
+  grid-column: 1;
 }
 .eyebrow {
   font-family: var(--mono);
@@ -339,7 +345,7 @@ li {
   line-height: 1.7;
   color: var(--ink);
   margin: 0 0 20px;
-  max-width: 64ch;
+  max-width: 74ch;
 }
 .note {
   font-family: var(--serif-text);
@@ -347,7 +353,7 @@ li {
   color: var(--ink);
   font-size: 18px;
   line-height: 1.7;
-  max-width: 64ch;
+  max-width: 74ch;
   margin: 0 0 18px;
   /* MDB ships its own .note component (6px grey border-left + padding via
      mdb.min.css, loaded before this sheet); neutralise it so these paragraphs
@@ -367,6 +373,8 @@ li {
 }
 .hero-photo {
   position: relative;
+  grid-column: 2;
+  margin-top: -12px;
 }
 .hero-photo .frame {
   width: 100%;
@@ -1507,16 +1515,23 @@ body.project .block h3 {
 @media (max-width: 880px) {
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 0;
+  }
+  .hero-head,
+  .hero-bio,
+  .hero-photo {
+    grid-column: 1;
   }
   .hero-photo {
+    width: 100%;
     max-width: 240px;
     order: -1;
+    margin: 0 auto 24px;
   }
   .hero-photo .profiles {
-    justify-content: flex-start;
+    justify-content: center;
     gap: 12.5px;
-    margin: 14px -90px 0 0;
+    margin: 14px -45px 0;
   }
   .layout {
     grid-template-columns: 1fr;
@@ -1713,11 +1728,19 @@ body.project .block h3 {
 @media (max-width: 880px) and (orientation: landscape) and (max-height: 600px) {
   .hero-grid {
     grid-template-columns: 1fr 200px;
-    gap: 36px;
+    gap: 0 36px;
+  }
+  .hero-head {
+    grid-column: 1 / -1;
+  }
+  .hero-bio {
+    grid-column: 1;
   }
   .hero-photo {
+    grid-column: 2;
     order: 0;
     max-width: 200px;
+    margin: -10px 0 0;
   }
   .hero-photo .profiles {
     justify-content: space-between;
@@ -1764,6 +1787,14 @@ html[data-theme="dark"] {
   }
   .block-rule::before {
     height: 2px;
+  }
+  .hero-photo .frame {
+    background:
+      radial-gradient(ellipse 62% 57% at 58% 89%, rgba(148, 150, 154, 0.25) 0%, rgba(96, 98, 102, 0.12) 55%, transparent 100%),
+      radial-gradient(ellipse 100% 92% at 58% 89%, rgba(82, 84, 88, 0.56) 0%, rgba(44, 45, 48, 0.29) 48%, rgba(18, 19, 21, 0.07) 72%, transparent 88%);
+  }
+  .hero-photo img {
+    filter: grayscale(0.12) brightness(0.94) contrast(1.02);
   }
 }
 

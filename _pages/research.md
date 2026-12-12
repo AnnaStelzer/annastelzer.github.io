@@ -11,7 +11,7 @@ data_file: research
 
 <nav class="profiles" aria-label="Research profiles">
   {% if site.data.socials.scholar_userid %}
-    <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Google Scholar</a>
+    {% include scholar_pill.liquid %}
   {% endif %}
   {% if site.data.socials.orcid_id %}
     <a href="https://orcid.org/{{ site.data.socials.orcid_id }}">ORCID</a>

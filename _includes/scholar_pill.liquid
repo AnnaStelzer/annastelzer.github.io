@@ -13,7 +13,7 @@
   {%- endfor -%}
   <a
     class="gs-profile"
-    href="https://scholar.google.at/citations?user={{ site.data.socials.scholar_userid }}"
+    href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}"
     aria-label="Google Scholar ({{ gs_meta.total_citations }} citations{% if gs_meta.h_index %}, h-index {{ gs_meta.h_index }}{% endif %})"
   >
     <i class="ai ai-google-scholar" aria-hidden="true"></i>
@@ -42,5 +42,5 @@
     </span>
   </a>
 {%- else -%}
-  <a href="https://scholar.google.at/citations?user={{ site.data.socials.scholar_userid }}">Google Scholar</a>
+  <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Google Scholar</a>
 {%- endif -%}

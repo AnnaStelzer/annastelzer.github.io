@@ -36,8 +36,8 @@ sections:
             val: "3rd International Conference on Econometrics and Statistics (EcoSta, invited talk, Taichung, Taiwan)"
 
   - id: referee
-    nav: Referee
-    title: Referee
+    nav: Referee &amp; service
+    title: Referee &amp; service
     blocks:
       - type: deflist
         rows:
@@ -51,3 +51,7 @@ sections:
               - "Prague Economic Papers"
               - "Public Sector Economics"
               - "The Journal of Economic Inequality"
+          - label: "Committees"
+            items:
+              - text: "Habilitation committee member for P. Hofmarcher"
+                meta: "University of Salzburg &middot; 2022"

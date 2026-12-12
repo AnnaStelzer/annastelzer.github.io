@@ -72,6 +72,10 @@ sections:
         role: "Dissertation Fellowship"
         org: "Austrian Economic Association (NOeG, for <i>Monetary policy and the joint distribution of income and wealth in the Euro area</i>)"
         date: "2020"
+      - type: entry
+        role: "Scholarship, European Forum Alpbach"
+        org: "Club Alpbach Ober&ouml;sterreich"
+        date: "2015"
 
   - id: teaching
     nav: Teaching
@@ -109,16 +113,3 @@ sections:
             items:
               - text: "Bachelor theses (A. Harting, B. Graf)"
                 meta: "WU Vienna &middot; 2019"
-
-  - id: service
-    nav: Service
-    title: Academic service
-    blocks:
-      - type: deflist
-        rows:
-          - label: "Committees &amp; other"
-            items:
-              - text: "Habilitation committee member for P. Hofmarcher"
-                meta: "University of Salzburg &middot; 2022"
-              - text: "European Forum Alpbach, scholarship holder of Club Alpbach Ober&ouml;sterreich"
-                meta: "2015"

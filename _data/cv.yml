@@ -1,4 +1,4 @@
-# Drives the single-page Home sections and sticky TOC (see _layouts/home.liquid).
+# Drives the Home / CV tab (/) via _layouts/home.liquid.
 
 sections:
   - id: cv
@@ -56,28 +56,22 @@ sections:
         bar_start: "10/2011"
         date: "09/2015"
 
-  - id: research
-    nav: Research
-    title: Research
-    type: bibliography
-    groups:
-      - id: working
-        title: Working papers
-        query: "@unpublished"
-      - id: published
-        title: Published &amp; forthcoming
-        query: "@article"
-        filter: true
-      - id: policy
-        title: Policy publications &amp; press
-        query: "@misc"
-        subgroups:
-          - id: policy-oenb
-            title: OeNB publications
-            query: "@misc[category=oenb]"
-          - id: policy-other
-            title: Other
-            query: "@misc[category=other]"
+  - id: honors
+    nav: Honors
+    title: Honors &amp; awards
+    blocks:
+      - type: entry
+        role: "Award of Excellence"
+        org: "Austrian Federal Ministry of Education, Science and Research (for the dissertation <i>Heterogeneous effects of monetary policy in the euro area</i>)"
+        date: "2023"
+      - type: entry
+        role: "Young Investigators Award"
+        org: "University of Salzburg (for the dissertation <i>Heterogeneous effects of monetary policy in the euro area</i>)"
+        date: "2023"
+      - type: entry
+        role: "Dissertation Fellowship"
+        org: "Austrian Economic Association (NOeG, for <i>Monetary policy and the joint distribution of income and wealth in the Euro area</i>)"
+        date: "2020"
 
   - id: teaching
     nav: Teaching
@@ -107,10 +101,6 @@ sections:
                 meta: "WU Vienna &middot; 2018/19, 2019"
           - label: "Other"
             items:
-              - text: "APA-Campus"
-                meta: "2025"
-              - text: "Economics for non-economists (seminar for ESCB and SSM staff)"
-                meta: "2023, 2024, 2025"
               - text: "Sommerakademie (Talente O&Ouml;)"
                 meta: "2022, 2023"
               - text: "Selbstorganisierte Lehrveranstaltung (SOLV, self-organized lecture)"
@@ -120,86 +110,15 @@ sections:
               - text: "Bachelor theses (A. Harting, B. Graf)"
                 meta: "WU Vienna &middot; 2019"
 
-  - id: activities
-    nav: Activities
-    title: Activities
+  - id: service
+    nav: Service
+    title: Academic service
     blocks:
-      - type: sub
-        text: "ESCB committees, networks &amp; working groups"
-      - type: entry
-        role: "Expert Group on Scenarios (EG on Scenarios)"
-        org: "European System of Central Banks"
-        date: "2025&ndash;"
-      - type: entry
-        role: "Working Group on Econometric Modelling (WGEM)"
-        org: "European System of Central Banks"
-        date: "2023&ndash;"
-      - type: entry
-        role: "Expert Group Central Bank Digital Currency (EG CBDC)"
-        org: "European System of Central Banks"
-        date: "2023&ndash;"
-      - type: entry
-        role: "Challenges for Monetary Policy Transmission in a Changing World (ChaMP) Research Network"
-        org: "European System of Central Banks"
-        date: "2023&ndash;2026"
-      - type: sub
-        text: "Referee &amp; service"
       - type: deflist
         rows:
-          - label: "Journals"
-            grid:
-              - "Economic Modelling"
-              - "Empirical Economics"
-              - "International Economics"
-              - "Journal of Applied Econometrics"
-              - "Macroeconomic Dynamics"
-              - "Prague Economic Papers"
-              - "Public Sector Economics"
-              - "The Journal of Economic Inequality"
-          - label: "Committees"
+          - label: "Committees &amp; other"
             items:
-              - text: "Juror, Grete Rehor Price (OeNB representative)"
-              - text: "Scientific committee, 60th SUERF Anniversary &amp; 50th OeNB Annual Economic Conference"
-                meta: "2024"
               - text: "Habilitation committee member for P. Hofmarcher"
                 meta: "University of Salzburg &middot; 2022"
               - text: "European Forum Alpbach, scholarship holder of Club Alpbach Ober&ouml;sterreich"
                 meta: "2015"
-
-  - id: honors
-    nav: Honors
-    title: Honors &amp; awards
-    blocks:
-      - type: entry
-        role: "Award of Excellence"
-        org: "Austrian Federal Ministry of Education, Science and Research (for the dissertation <i>Heterogeneous effects of monetary policy in the euro area</i>)"
-        date: "2023"
-      - type: entry
-        role: "Young Investigators Award"
-        org: "University of Salzburg (for the dissertation <i>Heterogeneous effects of monetary policy in the euro area</i>)"
-        date: "2023"
-      - type: entry
-        role: "Dissertation Fellowship"
-        org: "Austrian Economic Association (NOeG, for <i>Monetary policy and the joint distribution of income and wealth in the Euro area</i>)"
-        date: "2020"
-
-  - id: presentations
-    nav: Presentations
-    title: Conferences &amp; presentations
-    blocks:
-      - type: deflist
-        rows:
-          - label: "2026"
-            val: "Workshop in Empirical Macroeconomics (Innsbruck, Austria); 2nd Women in Macro Workshop (Dublin, Ireland); 7th Vienna Workshop on High-Dimensional Time Series in Macroeconomics and Finance (poster, Vienna, Austria)"
-          - label: "2025"
-            val: "7th WS1 ChaMP Workshop (Valletta, Malta); SUERF / Deutsche Bundesbank Conference &ldquo;AI and the Future of Central Banking&rdquo; (invited talk, Frankfurt am Main, Germany)"
-          - label: "2024"
-            val: "ESCB Research Cluster on Monetary Economics 7th Annual Workshop (poster, Warsaw, Poland); Annual Conference of the International Association for Applied Econometrics (IAAE, Thessaloniki, Greece); ECB Conference on Macroeconomic Modelling Frontiers for Research and Policy in Central Banks (Frankfurt am Main, Germany)"
-          - label: "2023"
-            val: "27th International Conference on Macroeconomic Analysis and International Finance (ICMAIF, Rethymno, Greece)"
-          - label: "2022"
-            val: "Annual Meeting of the Austrian Economic Association (NOeG, Vienna, Austria); 12th European Seminar on Bayesian Econometrics (ESOBE, Salzburg, Austria); 16th International Conference on Computational and Financial Econometrics (CFE, London, UK)"
-          - label: "2021"
-            val: "Annual Meeting of the Austrian Economic Association (NOeG, Innsbruck, online); 11th European Seminar on Bayesian Econometrics (ESOBE, poster, Madrid, online)"
-          - label: "2019"
-            val: "3rd International Conference on Econometrics and Statistics (EcoSta, invited talk, Taichung, Taiwan)"

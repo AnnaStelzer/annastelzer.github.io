@@ -1,0 +1,53 @@
+# Drives the Research tab (/research/) via _layouts/research.liquid.
+
+sections:
+  - id: working
+    nav: Working papers
+    title: Working papers
+    type: bibliography
+    query: "@unpublished"
+
+  - id: published
+    nav: Published
+    title: Published &amp; forthcoming
+    type: bibliography
+    query: "@article"
+    filter: true
+
+  - id: presentations
+    nav: Presentations
+    title: Conferences &amp; presentations
+    blocks:
+      - type: deflist
+        rows:
+          - label: "2026"
+            val: "Workshop in Empirical Macroeconomics (Innsbruck, Austria); 2nd Women in Macro Workshop (Dublin, Ireland); 7th Vienna Workshop on High-Dimensional Time Series in Macroeconomics and Finance (poster, Vienna, Austria)"
+          - label: "2025"
+            val: "7th WS1 ChaMP Workshop (Valletta, Malta); SUERF / Deutsche Bundesbank Conference &ldquo;AI and the Future of Central Banking&rdquo; (invited talk, Frankfurt am Main, Germany)"
+          - label: "2024"
+            val: "ESCB Research Cluster on Monetary Economics 7th Annual Workshop (poster, Warsaw, Poland); Annual Conference of the International Association for Applied Econometrics (IAAE, Thessaloniki, Greece); ECB Conference on Macroeconomic Modelling Frontiers for Research and Policy in Central Banks (Frankfurt am Main, Germany)"
+          - label: "2023"
+            val: "27th International Conference on Macroeconomic Analysis and International Finance (ICMAIF, Rethymno, Greece)"
+          - label: "2022"
+            val: "Annual Meeting of the Austrian Economic Association (NOeG, Vienna, Austria); 12th European Seminar on Bayesian Econometrics (ESOBE, Salzburg, Austria); 16th International Conference on Computational and Financial Econometrics (CFE, London, UK)"
+          - label: "2021"
+            val: "Annual Meeting of the Austrian Economic Association (NOeG, Innsbruck, online); 11th European Seminar on Bayesian Econometrics (ESOBE, poster, Madrid, online)"
+          - label: "2019"
+            val: "3rd International Conference on Econometrics and Statistics (EcoSta, invited talk, Taichung, Taiwan)"
+
+  - id: referee
+    nav: Referee
+    title: Referee
+    blocks:
+      - type: deflist
+        rows:
+          - label: "Journals"
+            grid:
+              - "Economic Modelling"
+              - "Empirical Economics"
+              - "International Economics"
+              - "Journal of Applied Econometrics"
+              - "Macroeconomic Dynamics"
+              - "Prague Economic Papers"
+              - "Public Sector Economics"
+              - "The Journal of Economic Inequality"

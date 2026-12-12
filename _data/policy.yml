@@ -1,0 +1,53 @@
+# Drives the Policy tab (/policy/) via _layouts/research.liquid.
+
+sections:
+  - id: oenb
+    nav: OeNB publications
+    title: OeNB publications
+    type: bibliography
+    query: "@misc[category=oenb]"
+
+  - id: briefs
+    nav: Policy briefs &amp; press
+    title: Policy briefs &amp; press
+    type: bibliography
+    query: "@misc[category=other]"
+
+  - id: escb
+    nav: ESCB groups
+    title: ESCB committees &amp; networks
+    blocks:
+      - type: entry
+        role: "Expert Group on Scenarios (EG on Scenarios)"
+        org: "European System of Central Banks"
+        date: "2025&ndash;"
+      - type: entry
+        role: "Working Group on Econometric Modelling (WGEM)"
+        org: "European System of Central Banks"
+        date: "2023&ndash;"
+      - type: entry
+        role: "Expert Group Central Bank Digital Currency (EG CBDC)"
+        org: "European System of Central Banks"
+        date: "2023&ndash;"
+      - type: entry
+        role: "Challenges for Monetary Policy Transmission in a Changing World (ChaMP) Research Network"
+        org: "European System of Central Banks"
+        date: "2023&ndash;2026"
+
+  - id: outreach
+    nav: Outreach &amp; committees
+    title: Policy outreach &amp; committees
+    blocks:
+      - type: deflist
+        rows:
+          - label: "Outreach &amp; training"
+            items:
+              - text: "APA-Campus (monetary policy seminar for journalists)"
+                meta: "2025"
+              - text: "Economics for non-economists (seminar for ESCB and SSM staff)"
+                meta: "2023, 2024, 2025"
+          - label: "Committees"
+            items:
+              - text: "Juror, Grete Rehor Price (OeNB representative)"
+              - text: "Scientific committee, 60th SUERF Anniversary &amp; 50th OeNB Annual Economic Conference"
+                meta: "2024"

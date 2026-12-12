@@ -6,22 +6,22 @@
 
 :root {
   color-scheme: light;
-  // Redesign palette (light): neutral grays + slate-blue accent
+  // Redesign palette (light): neutral grays + Alpine Pine accent
   --global-bg-color: #ffffff;
   --global-code-bg-color: #f3f3f1;
   --global-text-color: #1a1a1a;
   --global-text-color-light: #5f6368;
-  --global-theme-color: #3b5c7e;
-  --global-hover-color: #3b5c7e;
+  --global-theme-color: #2c5545;
+  --global-hover-color: #2c5545;
   --global-hover-text-color: #{v.$white-color};
   // lines and filled backgrounds (bars, rules, active fills); same as the accent in light
-  --global-accent-line-color: #3b5c7e;
+  --global-accent-line-color: #2c5545;
   // resting outline of accent-outlined chips (award, CV details)
-  --global-chip-border-color: #3b5c7e;
+  --global-chip-border-color: #2c5545;
   // text links: colour (text and underline), hover colour, hover marker
-  --global-link-color: #3b5c7e;
-  --global-link-hover-color: #344f6d;
-  --global-link-marker-color: #c6daee;
+  --global-link-color: #2c5545;
+  --global-link-hover-color: #1f3f33;
+  --global-link-marker-color: #cde3da;
   --global-footer-bg-color: #ffffff;
   --global-footer-text-color: #5f6368;
   --global-footer-link-color: #5f6368;
@@ -98,11 +98,11 @@ html[data-theme="dark"] {
   --global-theme-color: #ffffff;
   --global-hover-color: #ffffff;
   --global-hover-text-color: #ffffff;
-  --global-accent-line-color: #2e4c68;
+  --global-accent-line-color: #2d5948;
   --global-chip-border-color: #21262d;
-  --global-link-color: #5e84a6;
+  --global-link-color: #6ca68e;
   --global-link-hover-color: #ffffff;
-  --global-link-marker-color: #274158;
+  --global-link-marker-color: #1c3a2e;
   --global-footer-bg-color: #000000;
   --global-footer-text-color: #bbc1c8;
   --global-footer-link-color: #bbc1c8;

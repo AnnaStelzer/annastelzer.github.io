@@ -29,7 +29,7 @@
  * plain prose pages (page-plain.liquid, e.g. /legal/).
  ******************************************************************************/
 
-/* ---------- design tokens ---------- */
+/* ---------- design tokens (Alpine Pine — preserve when syncing upstream design changes) ---------- */
 :root {
   --bg: #ffffff;
   --bg-tint: #f6f6f5;
@@ -38,17 +38,17 @@
   --faint: #7d838a;
   --rule: #e8e8e6;
   --rule-soft: #f0f0ee;
-  --accent: #3b5c7e;
-  --accent-2: #6e94b8;
-  --accent-ink: #3b5c7e; /* accent used as text/hover colour */
+  --accent: #2c5545;
+  --accent-2: #5c8a77;
+  --accent-ink: #2c5545; /* accent used as text/hover colour */
   /* text links: colour (shared by text and underline), hover colour, hover marker */
-  --link: #3b5c7e;
-  --link-hover: #344f6d;
-  --link-marker: #c6daee;
-  --gs-bar: #c5d3e2;
-  --gs-bar-hover: #3b5c7e;
-  --cv-bar-past: #b8c8d8;
-  --cv-bar-prev: #d3dde7;
+  --link: #2c5545;
+  --link-hover: #1f3f33;
+  --link-marker: #cde3da;
+  --gs-bar: #bfd7cd;
+  --gs-bar-hover: #2c5545;
+  --cv-bar-past: #b8d2c6;
+  --cv-bar-prev: #d5e5dd;
   --serif: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
   --serif-text: "Newsreader", Georgia, "Times New Roman", serif;
   --sans: "IBM Plex Sans", system-ui, -apple-system, Segoe UI, sans-serif;
@@ -63,18 +63,18 @@ html[data-theme="dark"] {
   --faint: #9aa1a9;
   --rule: #21262d;
   --rule-soft: #121417;
-  /* slate navy: too dark for text on black, so it only draws lines here;
-     text and hovers that used the accent switch to --accent-ink (white) */
-  --accent: #2e4c68;
-  --accent-2: #5e84a6;
+  /* Alpine Pine (dark): deep forest green draws lines/bars; text and hovers
+     switch to --accent-ink (white) and sage-tinted links for OLED contrast */
+  --accent: #2d5948;
+  --accent-2: #6ca68e;
   --accent-ink: #ffffff;
-  --link: #5e84a6;
+  --link: #6ca68e;
   --link-hover: #ffffff;
-  --link-marker: #274158;
-  --gs-bar: #2a3d50;
-  --gs-bar-hover: #8ab4dc;
-  --cv-bar-past: #3b556e;
-  --cv-bar-prev: #263849;
+  --link-marker: #1c3a2e;
+  --gs-bar: #244337;
+  --gs-bar-hover: #87bfa8;
+  --cv-bar-past: #335c4b;
+  --cv-bar-prev: #203b30;
 }
 
 /* ---------- base / reset ---------- */
@@ -1810,16 +1810,16 @@ html[data-theme="dark"] {
     --faint: #7d838a;
     --rule: #e8e8e6;
     --rule-soft: #f0f0ee;
-    --accent: #3b5c7e;
-    --accent-2: #6e94b8;
-    --accent-ink: #3b5c7e;
-    --link: #3b5c7e;
-    --link-hover: #344f6d;
-    --link-marker: #c6daee;
-    --gs-bar: #c5d3e2;
-    --gs-bar-hover: #3b5c7e;
-    --cv-bar-past: #b8c8d8;
-    --cv-bar-prev: #d3dde7;
+    --accent: #2c5545;
+    --accent-2: #5c8a77;
+    --accent-ink: #2c5545;
+    --link: #2c5545;
+    --link-hover: #1f3f33;
+    --link-marker: #cde3da;
+    --gs-bar: #bfd7cd;
+    --gs-bar-hover: #2c5545;
+    --cv-bar-past: #b8d2c6;
+    --cv-bar-prev: #d5e5dd;
   }
   .site-header,
   .sticky-stack,

@@ -14,6 +14,13 @@ Personal academic website for **Anna Stelzer**, built with Jekyll on top of [al-
 - **Site metadata**: [`_config.yml`](_config.yml).
 - **Legal notice**: [`_pages/legal.md`](_pages/legal.md).
 
+## Design & color scheme
+
+- **Accent palette — Alpine Pine** (defined in `_sass/_custom.scss`, `_sass/_themes.scss`, and `assets/img/favicon.svg`):
+  - Light: `#2c5545` accent/links, `#1f3f33` hover, `#cde3da` link marker.
+  - Dark: `#2d5948` accent lines/bars, `#6ca68e` links, `#1c3a2e` link marker.
+  - **Preserve this palette** whenever syncing layout or CSS updates from `mpfarrho.github.io`.
+
 ## Deployment
 
 Pushing to `main` triggers the GitHub Actions workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which builds the Jekyll site, runs PurgeCSS, and publishes `_site/` to the `gh-pages` branch.

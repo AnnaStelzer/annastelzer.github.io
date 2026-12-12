@@ -169,8 +169,7 @@ body.project .block li a:hover {
    prose (no-ops in browsers without text-wrap support) */
 h1,
 h2,
-h3,
-.page-head .lead {
+h3 {
   text-wrap: balance;
 }
 p,
@@ -522,10 +521,10 @@ html[data-theme="dark"] .hero-photo img.only-dark {
 .page-head h1 {
   font-family: var(--serif);
   font-weight: 500;
-  font-size: clamp(30px, 6.4vw, 50px);
+  font-size: clamp(30px, 6.4vw, 52px);
   line-height: 1.08;
   letter-spacing: -0.012em;
-  margin: 0 0 22px;
+  margin: 0 0 26px;
 }
 /* profile chips reused in the page head sit flush under the h1, not 24px
    below like the photo strip they were designed for */
@@ -1459,13 +1458,13 @@ footer {
    rules + layout (the project page reuses the research variant). */
 body.research .eyebrow,
 body.project .eyebrow {
-  margin: 0 0 18px;
+  margin: 0 0 22px;
 }
 body.research .lead,
 body.project .lead {
-  color: var(--muted);
+  color: var(--ink);
   margin: 0;
-  max-width: 64ch;
+  max-width: 74ch;
 }
 body.research .block-rule,
 body.project .block-rule {

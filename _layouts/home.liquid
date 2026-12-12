@@ -144,6 +144,21 @@
                           {% endif %}
                         {% endfor %}
                         <p id="pubFilterEmpty" class="pub-filter-empty" hidden>No matching publications.</p>
+                      {% elsif g.subgroups %}
+                        <div class="sub">{{ g.title }}</div>
+                        {% for sg in g.subgroups %}
+                          {% capture sg_count %}{% bibliography_count --query {{ sg.query }} %}{% endcapture %}
+                          {% assign sg_n = sg_count | strip | plus: 0 %}
+                          {% if sg_n > 0 %}
+                            <div class="pub-year-group" id="{{ sg.id }}">
+                              <div class="pub-year-head">
+                                <span class="pub-year-label">{{ sg.title }}</span>
+                                <span class="pub-year-line"></span>
+                              </div>
+                              {% bibliography --query {{ sg.query }} %}
+                            </div>
+                          {% endif %}
+                        {% endfor %}
                       {% else %}
                         <div class="sub">{{ g.title }}</div>
                         {% bibliography --query {{ g.query }} %}

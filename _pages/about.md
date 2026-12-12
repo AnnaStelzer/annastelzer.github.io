@@ -14,7 +14,7 @@ profile:
 ---
 
 <p class="lead">
-  I am an Economist in the Monetary Policy Division at the <a href="https://www.oenb.at/en/">Oesterreichische Nationalbank (OeNB)</a>, Austria&rsquo;s central bank. I hold a Ph.D. in Economics from the University of Salzburg.
+  I am an Economist in the Monetary Policy Division at the <a href="https://www.oenb.at/en/">Oesterreichische Nationalbank (OeNB)</a>, Austria&rsquo;s central bank. I hold a doctorate in Economics from the University of Salzburg.
 </p>
 <p class="note">
   My research focuses on monetary economics, central bank policies, Bayesian econometrics, and multivariate time series. At the OeNB, I also contribute to the division&rsquo;s standing analytical toolkit&mdash;including a macro-at-risk model based on Bayesian time-varying parameter quantile regression&mdash;and prepare monetary policy briefings for senior management.

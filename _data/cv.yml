@@ -43,19 +43,16 @@ sections:
       - type: entry
         role: "M.Sc., Economics"
         org: "WU Vienna"
-        thesis: "Predicting credit default probabilities using machine learning techniques in the face of unequal class distributions (supervisor: Florian Huber)"
         bar_start: "10/2016"
         date: "08/2018"
       - type: entry
         role: "B.Sc., Business, Economics and Social Sciences"
         org: "WU Vienna"
-        thesis: "The Power of Credit? Micro-credit programs and their potential to empower women in rural Bangladesh at the example of Grameen Bank (supervisor: Alyssa Schneebaum)"
         bar_start: "10/2011"
         date: "07/2016"
       - type: entry
         role: "B.A., Development Studies"
         org: "University of Vienna"
-        thesis: "Resource-based economy and ownership structures in the neoliberal paradigm and progressive extractivism. Continuities and discontinuities in Bolivia&rsquo;s economy since 1990 (supervisor: Susan Zimmermann)"
         bar_start: "10/2011"
         date: "09/2015"
 
@@ -74,6 +71,13 @@ sections:
       - id: policy
         title: Policy publications &amp; press
         query: "@misc"
+        subgroups:
+          - id: policy-oenb
+            title: OeNB publications
+            query: "@misc[category=oenb]"
+          - id: policy-other
+            title: Other
+            query: "@misc[category=other]"
 
   - id: teaching
     nav: Teaching

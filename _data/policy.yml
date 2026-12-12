@@ -8,8 +8,8 @@ sections:
     query: "@misc[category=oenb]"
 
   - id: briefs
-    nav: Policy briefs &amp; press
-    title: Policy briefs &amp; press
+    nav: Other publications
+    title: Other policy publications &amp; press
     type: bibliography
     query: "@misc[category=other]"
 
@@ -49,5 +49,5 @@ sections:
           - label: "Committees"
             items:
               - text: "Juror, Grete Rehor Price (OeNB representative)"
-              - text: "Scientific committee, 60th SUERF Anniversary &amp; 50th OeNB Annual Economic Conference"
-                meta: "2024"
+              - text: "Scientific committee, SUERF &amp; OeNB Annual Economic Conference"
+                meta: "2024, 2025, 2026"
